@@ -77,7 +77,7 @@ footer{border-top:1px solid var(--line);padding:23px 5vw;display:flex;justify-co
 :root[data-theme=light] .film{display:none}
 
 /* one colour family for both modes */
-:root:not([data-theme=light]){--bg:#05061a;--ink:#f4f2ff;--muted:#a9abd0;--line:#2a2d55;--panel:#0d0f2b;--panel2:#161a3d;--accent:#5ff2ff;--violet:#ff4fa3;--header:#05061acc;--inverse:#05061a;--shadow:#0009;--glow1:#6a3dff77;--glow2:#ff2d8a55;--glow3:#00d5ff44}
+:root:not([data-theme=light]){--bg:#05061a;--ink:#f4f2ff;--muted:#a9abd0;--line:#2a2d55;--panel:#0d0f2b;--panel2:#161a3d;--accent:#5ff2ff;--violet:#93c5fd;--header:#05061acc;--inverse:#05061a;--shadow:#0009;--glow1:#3456bf55;--glow2:#2563eb44;--glow3:#00d5ff44}
 :root[data-theme=light]{--glow1:#b9c8ff99;--glow2:#ffc2dc99;--glow3:#bdf0ff99}
 body,:root[data-theme=light] body{background:transparent}
 body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 25% 30%,var(--glow1),transparent),radial-gradient(closest-side at 78% 40%,var(--glow2),transparent),radial-gradient(closest-side at 50% 80%,var(--glow3),transparent);animation:aurora 18s ease-in-out infinite alternate}

@@ -1,7 +1,7 @@
 import {useEffect,useRef} from 'react';
 
 const WORDS=['</>','WEB','MOBILE','AI'];
-const COLORS=['#ff4fa3','#3fb98a','#a98bff','#ffb454'];
+const COLORS=['#93c5fd','#3fb98a','#a4b8ff','#69e3d2'];
 
 // Dots that assemble into words, flee the pointer and burst on click.
 export default function Particles({words=WORDS}){
