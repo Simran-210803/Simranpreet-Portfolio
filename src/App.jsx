@@ -1492,12 +1492,22 @@ export default function App(){
 
    </main>
 
-   <Footer/>
-
-   {palette&&(
-    <Palette close={()=>setPalette(false)}/>
-   )}
-
-  </>
- );
+  function Footer() {
+  return (
+    <footer
+      style={{
+        padding: "28px 20px",
+        textAlign: "center",
+        borderTop: "1px solid var(--line)",
+        background: "var(--bg)",
+        color: "var(--muted)",
+        fontSize: "13px",
+      }}
+    >
+      <p>
+        © {new Date().getFullYear()} Simranpreet Kaur Boparai.
+        All rights reserved.
+      </p>
+    </footer>
+  );
 }
