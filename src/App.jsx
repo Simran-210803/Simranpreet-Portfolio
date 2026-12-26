@@ -3,6 +3,7 @@ import {ArrowUpRight,ArrowDown,ArrowRight,Code2,Github,Linkedin,Mail,Moon,Sun,Me
 import {profile,projects,skillGroups,credentials,training} from './data';
 import Universe from './Universe';
 import Particles from './Particles';
+import ProjectGallery,{screenshotCovers} from './ProjectGallery';
 const icons={traffic:Route,mobile:Smartphone,exam:ShieldCheck,health:HeartPulse};
 const palettes={traffic:'mint',mobile:'violet',exam:'blue',health:'rose'};
 const navigation=[['/','Home'],['/work','Work'],['/about','About'],['/contact','Contact']];
@@ -28,14 +29,16 @@ function Action({children,to,href,secondary=false}){const cl='action '+(secondar
 function ResumeDownload(){return profile.resumeURL?<a className="action secondary" href={profile.resumeURL} download={profile.resumeFilename}><Download size={19}/> Download resume</a>:null}
 function ProjectArt({p,large=false}){
  const Icon=icons[p.kind];
- return <div className={'art project-photo '+p.kind+(large?' large':'')} style={{'--project':p.color}}>
-  <img className="project-cover" src={'/projects/'+p.id+'.webp'} alt={p.name+' conceptual artwork'} loading="lazy" decoding="async"/>
-  <span className="concept-label"><Icon size={14}/> Concept artwork</span>
+ const actual=screenshotCovers[p.id];
+ return <div className={'art project-photo '+p.kind+(large?' large':'')+(actual?' real-screenshot':'')} style={{'--project':p.color}}>
+  <img className="project-cover" src={actual||'/projects/'+p.id+'.webp'} alt={p.name+(actual?' application screenshot':' conceptual artwork')} loading="lazy" decoding="async"/>
+  <span className="concept-label"><Icon size={14}/> {actual?'Application screenshot':'Concept artwork'}</span>
  </div>
 }
 function ProjectBanner({p}){
- return <div className={'banner project-banner '+p.kind} style={{'--project':p.color}}>
-  <img className="project-banner-image" src={'/projects/'+p.id+'.webp'} alt="" />
+ const actual=screenshotCovers[p.id];
+ return <div className={'banner project-banner '+p.kind+(actual?' real-screenshot':'')} style={{'--project':p.color}}>
+  <img className="project-banner-image" src={actual||'/projects/'+p.id+'.webp'} alt="" />
   <div className="project-banner-shade"/>
   <div className="project-banner-name" aria-hidden="true">{p.name}<span>.</span></div>
  </div>
@@ -61,7 +64,7 @@ function Work(){
 function CaseStudy({p}){
  const [active,setActive]=useState(0),[section,setSection]=useState('architecture');const index=projects.findIndex(x=>x.id===p.id);
  const next=projects[(index+1)%projects.length];
- return <section className="page case-screen" style={{'--project':p.color}}><ProjectBanner p={p}/><div className="case-top"><RouteLink to="/work" className="text-link"><ChevronLeft size={18}/> Back to work</RouteLink><span>{p.type}</span></div><div className="case-hero"><div><h1>{p.name}<span>.</span></h1><p>{p.description}</p><div className="case-actions"><Action href={p.repo} secondary><Github size={18}/> Source code <ArrowUpRight size={17}/></Action>{p.live&&<Action href={p.live}>Live demo <ArrowUpRight size={17}/></Action>}</div></div><ProjectArt p={p} large/></div><div className="case-info"><div><span>CONTRIBUTION</span><strong>{p.role}</strong></div><div><span>TECHNOLOGY</span><div className="chips">{p.stack.map(t=><span key={t}>{t}</span>)}</div></div></div><div className="tab-row" role="tablist" aria-label="Case study detail">{[['architecture','Architecture'],['features','Features'],['limitations','Limitations']].map(([k,label])=><button role="tab" aria-selected={section===k} key={k} className={section===k?'active':''} onClick={()=>setSection(k)}>{label}</button>)}</div><div key={section} className="case-panel" role="tabpanel">{section==='architecture'?<><h2>Explore the flow</h2><div className="architecture">{p.flow.map((step,i)=><div className="step-wrap" key={step}><button className={active===i?'active':''} aria-pressed={active===i} onClick={()=>setActive(i)}><span className="step-dot"/>{step}</button>{i<p.flow.length-1&&<ArrowRight size={16}/>}</div>)}</div><div className="step-explanation" key={active}><span className="eyebrow">{p.flow[active]}</span><h3>{projectNotes[p.id][active]}</h3></div></>:section==='features'?<><h2>What it demonstrates</h2><div className="feature-grid">{p.features.map((f,i)=><article style={{'--delay':i*80+'ms'}} key={f}><Check size={22}/><p>{f}</p></article>)}</div></>:<><h2>Where it stands</h2><p className="limit-copy">{p.limits}</p></>}</div><RouteLink className="next-case" to={'/work/'+next.id}><div><span>Next project</span><h2>{next.name}</h2></div><ArrowUpRight size={34}/></RouteLink></section>
+ return <section className="page case-screen" style={{'--project':p.color}}><ProjectBanner p={p}/><div className="case-top"><RouteLink to="/work" className="text-link"><ChevronLeft size={18}/> Back to work</RouteLink><span>{p.type}</span></div><div className="case-hero"><div><h1>{p.name}<span>.</span></h1><p>{p.description}</p><div className="case-actions"><Action href={p.repo} secondary><Github size={18}/> Source code <ArrowUpRight size={17}/></Action>{p.live&&<Action href={p.live}>Live demo <ArrowUpRight size={17}/></Action>}</div></div><ProjectArt p={p} large/></div><div className="case-info"><div><span>CONTRIBUTION</span><strong>{p.role}</strong></div><div><span>TECHNOLOGY</span><div className="chips">{p.stack.map(t=><span key={t}>{t}</span>)}</div></div></div><div className="tab-row" role="tablist" aria-label="Case study detail">{[['architecture','Architecture'],['features','Features'],['limitations','Limitations']].map(([k,label])=><button role="tab" aria-selected={section===k} key={k} className={section===k?'active':''} onClick={()=>setSection(k)}>{label}</button>)}</div><div key={section} className="case-panel" role="tabpanel">{section==='architecture'?<><h2>Explore the flow</h2><div className="architecture">{p.flow.map((step,i)=><div className="step-wrap" key={step}><button className={active===i?'active':''} aria-pressed={active===i} onClick={()=>setActive(i)}><span className="step-dot"/>{step}</button>{i<p.flow.length-1&&<ArrowRight size={16}/>}</div>)}</div><div className="step-explanation" key={active}><span className="eyebrow">{p.flow[active]}</span><h3>{projectNotes[p.id][active]}</h3></div></>:section==='features'?<><h2>What it demonstrates</h2><div className="feature-grid">{p.features.map((f,i)=><article style={{'--delay':i*80+'ms'}} key={f}><Check size={22}/><p>{f}</p></article>)}</div></>:<><h2>Where it stands</h2><p className="limit-copy">{p.limits}</p></>}</div><ProjectGallery key={p.id} project={p}/><RouteLink className="next-case" to={'/work/'+next.id}><div><span>Next project</span><h2>{next.name}</h2></div><ArrowUpRight size={34}/></RouteLink></section>
 }
 function About(){
  const [group,setGroup]=useState(0),[picked,setPicked]=useState(null);
